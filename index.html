@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Q4 Seatwork 1</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background: linear-gradient(135deg,#5c8fdf,#0a1080);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+        .container{
+        background:#f3f3f3;
+        padding:40px;
+        border-radius:20px;
+        width:320px;
+        text-align:center;
+        box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+
+        button{
+            margin-top:10px;
+            padding:10px;
+        }
+
+        input{
+        width:100%;
+        padding:12px;
+        border-radius:10px;
+        border:1px solid #ccc;
+        margin-bottom:15px;
+        }
+
+        .icon{
+        width:70px;
+        height:70px;
+        border-radius:50%;
+        border:3px solid #6c8bef;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        margin:auto;
+        font-size:30px;
+        color:#ffffff;
+        }
+
+        .options{
+        text-align:left;
+        margin-bottom:15px;
+        }
+
+        a{
+       color:#3b82f6;
+       text-decoration:none;
+       }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+
+
+   
+    <details ontoggle="showMessage()">
+        <summary>Show Instructions</summary>
+        <p>Enter correct username and password to login.</p>
+    </details>
+
+    <h2>Login</h2>
+
+    
+    <label>Username:</label>
+    <input type="text" id="uname"><br>
+
+    <label>Password:</label>
+    <input type="password" id="pass"><br>
+
+    <div class="options">
+    <input type="checkbox"> Stay logged in
+    </div>
+
+   
+    <button onclick="authenticate()">Login</button>
+
+    <p id="output"></p>
+
+</div>
+
+<script>
+    
+    function showMessage(){
+        console.log("Instructions toggled");
+    }
+
+    
+    function authenticate(){
+
+        
+        var username = document.getElementById('uname').value;
+        var password = document.getElementById('pass').value;
+
+       
+        if(username === "joemama67" && password === "1234567"){
+            document.getElementById("output").innerHTML = "Welcome " + username;
+            alert("Login Successful!");
+        } else {
+            document.getElementById("output").innerHTML = "Invalid login";
+            alert("Wrong username or password");
+        }
+    }
+</script>
+
+</body>
+</html>
